@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="./assets/banner.jpg" alt="TaskWise AI — Plan, Organize, Achieve" width="720">
-</p>
-
 # TaskWise AI — Smart Task Management & Workforce Optimization
 
 **Live Website:** https://achoudhari91.github.io/TaskWise-AI/
