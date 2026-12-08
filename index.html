@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskWise AI — Smart Task Management &amp; Workforce Optimization</title>
+  <meta name="description" content="TaskWise AI helps managers distribute tasks efficiently, monitor team workload, detect delay risks, and apply explainable AI task reassignment recommendations.">
+  <link rel="canonical" href="https://taskwiseai.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://taskwiseai.com/">
+  <meta property="og:title" content="TaskWise AI — Smart Task Management &amp; Workforce Optimization">
+  <meta property="og:description" content="Smart Task Management &amp; Workforce Optimization platform that helps managers decide what should be done next.">
+  <meta property="og:image" content="https://taskwiseai.com/assets/logo.jpg">
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="workspace-layout">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Unified Sidebar -->
+    <aside class="sidebar" id="appSidebar" aria-label="Workspace Navigation">
+      <div class="sidebar-brand">
+        <a href="#overview" class="brand-link" data-jump="dashboard">
+          <img src="assets/logo.jpg" alt="TaskWise AI Logo" class="brand-mark" width="34" height="34">
+          <span class="brand-name">
+            <strong>TaskWise AI</strong>
+            <span>Workforce Optimizer</span>
+          </span>
+        </a>
+        <button type="button" class="btn btn-icon btn-ghost sidebar-close" id="btnCloseSidebar" aria-label="Close navigation">&times;</button>
+      </div>
+
+      <nav class="nav-group" aria-label="Workspace Views">
+        <span class="nav-group-label">Workspace</span>
+        <button type="button" class="side-link is-active" data-view="dashboard">
+          <span class="side-link-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+            Overview
+          </span>
+          <span class="nav-count" id="navRecBadge">0</span>
+        </button>
+        <button type="button" class="side-link" data-view="tasks">
+          <span class="side-link-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Tasks
+          </span>
+          <span class="nav-count" id="navTaskBadge">0</span>
+        </button>
+        <button type="button" class="side-link" data-view="team">
+          <span class="side-link-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Team Workload
+          </span>
+        </button>
+      </nav>
+
+      <nav class="nav-group" aria-label="Product Information">
+        <span class="nav-group-label">Platform</span>
+        <button type="button" class="side-link" data-view="features">
+          <span class="side-link-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            Features &amp; Engine
+          </span>
+          <span class="nav-count">8</span>
+        </button>
+        <button type="button" class="side-link" data-view="about">
+          <span class="side-link-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            About Us
+          </span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-health-box">
+          <div class="sh-top">
+            <span>Team Balance</span>
+            <strong class="tabular" id="sidebarBalanceVal">--%</strong>
+          </div>
+          <div class="sh-bar"><div class="sh-bar-fill" id="sidebarBalanceBar" style="width:0%"></div></div>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnStartTour">Guided Rahul &rarr; Priya Demo</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnResetDemo">Reset Demo Data</button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="btn btn-icon btn-secondary sidebar-toggle-btn" id="btnOpenSidebar" aria-label="Toggle sidebar" aria-expanded="true" title="Toggle sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg>
+          </button>
+          <div class="page-heading">
+            <h1 id="topbarTitle">Overview</h1>
+            <span id="topbarSubtitle">Real-time workload balance and AI decisions</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="global-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="globalSearchInput" placeholder="Search tasks or team..." aria-label="Search tasks or team">
+            <kbd>/</kbd>
+          </div>
+
+          <div class="notif-wrap">
+            <button type="button" class="btn btn-icon btn-secondary" id="btnNotifications" aria-label="Notifications" aria-expanded="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              <span class="notif-dot" id="notifDot" hidden></span>
+            </button>
+            <div class="notif-popover" id="notifPopover" hidden>
+              <div class="notif-head">
+                <span>AI Alerts</span>
+                <span class="badge badge-neutral" id="notifCountBadge">0</span>
+              </div>
+              <div class="notif-list" id="notifList"></div>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-icon btn-secondary" id="btnThemeToggle" aria-label="Switch to Dark Mode" title="Switch to Dark Mode">
+            <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/></svg>
+            <svg id="themeIconMoon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646Z"/></svg>
+          </button>
+
+          <button type="button" class="btn btn-primary" id="btnNewTaskTop">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            New Task
+          </button>
+
+          <div class="profile-pill" title="Engineering Manager">
+            <span class="profile-avatar">EM</span>
+            <span>Manager</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-wrap">
+        <!-- Persistent Guided Walkthrough Bar (when active) -->
+        <div class="walkthrough-box" id="walkthroughBanner" hidden></div>
+
+        <!-- VIEW 1: OVERVIEW DASHBOARD -->
+        <section id="view-dashboard" class="view-section">
+          <div class="status-banner" id="overviewCallout">
+            <div class="status-banner-left">
+              <span class="status-indicator" id="calloutDot"></span>
+              <div class="status-banner-copy">
+                <strong id="calloutTitle">Scanning team workload...</strong>
+                <span id="calloutSub">TaskWise AI continuously monitors utilization, skill fit, and deadlines.</span>
+              </div>
+            </div>
+            <div class="status-banner-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="btnRunScan">Run AI Scan</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnAutoOptimize">Apply Top Fix</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="kpiGrid"></div>
+
+          <div class="grid-main">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>AI Recommendations</h2>
+                  <p>Hover a recommendation to preview capacity impact, then apply in one click.</p>
+                </div>
+                <div class="card-head-actions">
+                  <span class="badge badge-accent" id="aiRecCountPill">0 active</span>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnApplyAllRecs" hidden>Auto-Balance All</button>
+                </div>
+              </div>
+              <div id="balanceReportContainer" hidden></div>
+              <div class="rec-list" id="recommendationList"></div>
+            </div>
+
+            <div class="stack">
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <h2>Team Capacity Utilization</h2>
+                    <p>Active effort hours against the 100% weekly limit.</p>
+                  </div>
+                  <span class="badge badge-accent" id="workloadPreviewTag" hidden>Previewing Impact</span>
+                </div>
+                <div class="cap-list" id="dashboardWorkloadBars"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <h2>What Should Be Done Next</h2>
+                    <p>Ranked by deadline urgency, priority, and delay risk.</p>
+                  </div>
+                  <button type="button" class="btn-link" data-jump="tasks">View all</button>
+                </div>
+                <div class="queue-list" id="nextActionQueue"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Task Health &amp; Risk Breakdown</h2>
+                  <p>Distribution across completed, on-track, at-risk, and overdue work.</p>
+                </div>
+              </div>
+              <div class="chart-split" id="taskHealthCharts"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Recent Optimization Activity</h2>
+                  <p>Every assignment update recalculates metrics automatically.</p>
+                </div>
+                <button type="button" class="btn-link" id="btnClearLog">Clear</button>
+              </div>
+              <ul class="activity-list" id="activityLog"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: SMART TASKS -->
+        <section id="view-tasks" class="view-section" hidden>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Smart Task Management</h2>
+                <p>Create, edit, delete, assign, and track tasks with automatic skill-match and delay alerts.</p>
+              </div>
+              <div class="card-head-actions">
+                <div class="segmented" role="group" aria-label="Task layout">
+                  <button type="button" class="seg-btn is-active" data-task-mode="board">Board</button>
+                  <button type="button" class="seg-btn" data-task-mode="table">Table</button>
+                </div>
+                <button type="button" class="btn btn-primary" id="btnNewTaskBoard">Add Task</button>
+              </div>
+            </div>
+
+            <div class="filter-bar">
+              <div class="search-field">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" id="taskSearch" placeholder="Filter by title, skill, or assignee..." aria-label="Filter tasks">
+              </div>
+              <select id="filterStatus" aria-label="Filter by status">
+                <option value="ALL">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+              </select>
+              <select id="filterPriority" aria-label="Filter by priority">
+                <option value="ALL">All Priorities</option>
+                <option value="Critical">Critical</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+              <select id="filterRisk" aria-label="Filter by risk">
+                <option value="ALL">All Risk Levels</option>
+                <option value="Overdue">Overdue</option>
+                <option value="At Risk">At Risk</option>
+                <option value="Watch">Watch</option>
+                <option value="On Track">On Track</option>
+              </select>
+              <select id="filterAssignee" aria-label="Filter by employee">
+                <option value="ALL">All Employees</option>
+              </select>
+            </div>
+
+            <div id="taskBoardContainer" class="kanban-grid"></div>
+            <div id="taskTableContainer" class="table-wrap" hidden>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Task &amp; Skills</th>
+                    <th>Priority</th>
+                    <th>Deadline &amp; Risk</th>
+                    <th>Effort</th>
+                    <th>Assigned To</th>
+                    <th>Status</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="taskTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="empty-box" id="taskEmptyState" hidden>
+              <h3>No matching tasks</h3>
+              <p>Try clearing active filters or create a new task.</p>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnClearTaskFilters">Clear Filters</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: TEAM WORKLOAD -->
+        <section id="view-team" class="view-section" hidden>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Team Workload &amp; Skills</h2>
+                <p>Monitor capacity utilization across employees and add specialists as needed.</p>
+              </div>
+              <div class="card-head-actions">
+                <div id="teamSummaryPills" style="display:flex; gap:0.45rem; flex-wrap:wrap;"></div>
+                <button type="button" class="btn btn-primary" id="btnAddEmployee">Add Member</button>
+              </div>
+            </div>
+            <div class="team-grid" id="teamGrid"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: UNIFIED FEATURES & 7-STEP ENGINE -->
+        <section id="view-features" class="view-section" hidden>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Interactive 8-Feature Explorer</h2>
+                <p>Select any capability on the left to inspect how it works, its decision formula, and live workspace state.</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btnTryRahulPriya">Launch Guided Rahul &rarr; Priya Demo</button>
+            </div>
+            <div class="feature-explorer">
+              <div class="feature-nav-list" id="featureNavList"></div>
+              <div class="feature-detail-panel" id="featureDetailPanel"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>7-Step Working of TaskWise AI</h2>
+                <p>Click any step to start the interactive walkthrough across the live workspace.</p>
+              </div>
+            </div>
+            <div class="steps-grid" id="pipelineSteps"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: UNIFIED ABOUT US (ALL ABOUT TASKWISE AI) -->
+        <section id="view-about" class="view-section" hidden>
+          <div class="card">
+            <div class="about-hero-grid">
+              <div>
+                <span class="badge badge-accent">About TaskWise AI</span>
+                <h2>Decide what should be done next &mdash; and distribute work efficiently.</h2>
+                <p>
+                  <strong>TaskWise AI</strong> is an intelligent task management and workforce optimization platform. Unlike passive task lists that only track work after bottlenecks appear, TaskWise AI analyzes team utilization, required skills, priorities, and deadlines to prevent delays before they occur.
+                </p>
+                <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary" id="btnAboutRunDemo">Run Live Demo</button>
+                  <button type="button" class="btn btn-secondary" data-jump="features">Explore All 8 Features</button>
+                </div>
+              </div>
+              <div class="stat-summary-box">
+                <div class="stat-line"><span>Main Objective</span><strong>Actionable Decisions</strong></div>
+                <div class="stat-line"><span>Decision Loop</span><strong>7 Connected Steps</strong></div>
+                <div class="stat-line"><span>Core Capabilities</span><strong>8 Integrated Modules</strong></div>
+                <div class="stat-line"><span>AI Governance</span><strong>Explainable &amp; Human-Approved</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Why TaskWise AI Exists</h2>
+                <p>Solving the three gaps traditional task trackers leave open.</p>
+              </div>
+            </div>
+            <div class="steps-grid">
+              <div class="step-card" style="cursor:default;">
+                <span class="step-num">01 &bull; VISIBILITY</span>
+                <h3>Catch Silent Overload Early</h3>
+                <p>Top performers often absorb urgent requests until they cross 100% capacity. TaskWise AI tracks active effort hours against weekly limits continuously.</p>
+              </div>
+              <div class="step-card" style="cursor:default;">
+                <span class="step-num">02 &bull; PRECISION</span>
+                <h3>Match Skills + Capacity</h3>
+                <p>Reassigning a task to someone free without the right skills creates rework. TaskWise AI pairs spare capacity with exact required skill tags.</p>
+              </div>
+              <div class="step-card" style="cursor:default;">
+                <span class="step-num">03 &bull; TRUST</span>
+                <h3>Explainable Recommendations</h3>
+                <p>Every recommendation shows exact utilization percentages, skill matches, and expected risk reduction before a manager approves it.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Flagship Example: Rahul &rarr; Priya</h2>
+                  <p>How TaskWise AI turns overload into balanced execution.</p>
+                </div>
+              </div>
+              <p style="margin:0 0 1rem; font-size:0.84rem; color:var(--text-secondary);">
+                <strong>Rahul</strong> holds multiple pending tasks totaling 48h on a 40h week (<strong>120% Overloaded</strong>), putting <em>End-to-End Checkout Testing</em> (12h) at risk. Meanwhile, <strong>Priya</strong> is at <strong>25% capacity</strong> and holds the required <strong>Testing</strong> skills.
+              </p>
+              <div class="rec-delta-row" style="margin-bottom:1rem;">
+                <div class="rec-delta-item"><strong>Rahul Sharma</strong><span>120% → 90%</span></div>
+                <span>&rarr;</span>
+                <div class="rec-delta-item"><strong>Priya Nair</strong><span>25% → 55%</span></div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btnAboutRahulPriya">Try Rahul &rarr; Priya Now</button>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Transparent Optimization Rules</h2>
+                  <p>Clear formulas &mdash; never an opaque black box.</p>
+                </div>
+              </div>
+              <div class="formula-box" style="margin-bottom:1rem;">
+                <div>Utilization % = (Active Hours / Weekly Capacity) &times; 100</div>
+                <div>Delay Risk = Deadline + Priority + Overload + Skill Gap</div>
+                <div>Candidate Score = (Skill Match &times; 50) + (Headroom &times; 0.4)</div>
+              </div>
+              <ul class="check-list">
+                <li><span class="check-mark">&#10003;</span><span><strong>Safety Guardrail:</strong> Never recommends moving work if it pushes the recipient above 92% capacity.</span></li>
+                <li><span class="check-mark">&#10003;</span><span><strong>Manager Control:</strong> Changes apply only when you approve or trigger Auto-Balance.</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span><strong>TaskWise AI</strong> (<a href="https://taskwiseai.com" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none;">taskwiseai.com</a>) &mdash; Smart Task Management &amp; Workforce Optimization</span>
+        <div class="footer-links">
+          <button type="button" data-jump="dashboard">Overview</button>
+          <button type="button" data-jump="tasks">Tasks</button>
+          <button type="button" data-jump="team">Team Workload</button>
+          <button type="button" data-jump="features">Features</button>
+          <button type="button" data-jump="about">About Us</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- MODAL: Create / Edit Task -->
+  <dialog id="taskDialog" class="modal" aria-labelledby="taskDialogTitle">
+    <form method="dialog" id="taskForm" class="modal-card" novalidate>
+      <div class="modal-header">
+        <h2 id="taskDialogTitle">Create New Task</h2>
+        <button type="button" class="btn-close" data-close-dialog="taskDialog" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="taskIdInput">
+        <div class="form-group">
+          <label for="taskTitleInput">Task Title</label>
+          <input type="text" id="taskTitleInput" required maxlength="100" placeholder="e.g., End-to-End Checkout Testing">
+          <span class="form-error" id="taskFormError" hidden></span>
+        </div>
+        <div class="form-group">
+          <label for="taskDescInput">Description</label>
+          <textarea id="taskDescInput" rows="2" maxlength="280" placeholder="Optional scope or acceptance notes..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="taskPriorityInput">Priority</label>
+            <select id="taskPriorityInput">
+              <option value="Critical">Critical</option>
+              <option value="High" selected>High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="taskDeadlineInput">Deadline</label>
+            <input type="date" id="taskDeadlineInput" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="taskEffortInput">Estimated Effort (Hours)</label>
+            <input type="number" id="taskEffortInput" min="1" max="60" value="8" required>
+          </div>
+          <div class="form-group">
+            <label for="taskStatusInput">Status</label>
+            <select id="taskStatusInput">
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="taskSkillsInput">Required Skills (comma-separated)</label>
+          <input type="text" id="taskSkillsInput" placeholder="e.g., Testing, QA Automation">
+          <div class="skill-suggestions" id="skillSuggestionChips"></div>
+        </div>
+
+        <div class="ai-fit-box">
+          <div class="ai-fit-head">
+            <span>AI Assignee Suggestion</span>
+            <button type="button" class="btn-link" id="btnUseAiPick">Use Pick</button>
+          </div>
+          <div id="aiFitSuggestionText">Enter skills and effort hours to compute best match.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="taskAssigneeInput">Assign To</label>
+          <select id="taskAssigneeInput"></select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-dialog="taskDialog">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="taskSubmitBtn">Save Task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL: Add Team Member -->
+  <dialog id="employeeDialog" class="modal" aria-labelledby="employeeDialogTitle">
+    <form method="dialog" id="employeeForm" class="modal-card" novalidate>
+      <div class="modal-header">
+        <h2 id="employeeDialogTitle">Add Team Member</h2>
+        <button type="button" class="btn-close" data-close-dialog="employeeDialog" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="empNameInput">Full Name</label>
+          <input type="text" id="empNameInput" required maxlength="60" placeholder="e.g., Sneha Kulkarni">
+          <span class="form-error" id="empFormError" hidden></span>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="empRoleInput">Role</label>
+            <input type="text" id="empRoleInput" required maxlength="60" placeholder="e.g., QA Engineer">
+          </div>
+          <div class="form-group">
+            <label for="empCapacityInput">Weekly Capacity (Hours)</label>
+            <input type="number" id="empCapacityInput" min="10" max="60" value="40" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="empSkillsInput">Skills (comma-separated)</label>
+          <input type="text" id="empSkillsInput" required placeholder="e.g., Testing, Playwright, React">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-dialog="employeeDialog">Cancel</button>
+        <button type="submit" class="btn btn-primary">Add Member</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <script src="app.js"></script>
+</body>
+</html>
