@@ -1,4 +1,10 @@
+<p align="center">
+  <img src="./assets/banner.jpg" alt="TaskWise AI — Plan, Organize, Achieve" width="720">
+</p>
+
 # TaskWise AI — Smart Task Management & Workforce Optimization
+
+**Live Website:** https://achoudhari91.github.io/TaskWise-AI/
 
 TaskWise AI is an interactive workforce optimization and smart task management web application. Rather than acting as a passive checklist, it helps managers decide what should be done next and how work can be distributed more efficiently across a team.
 
@@ -33,6 +39,7 @@ TaskWise AI analyzes employee capacity, required skills, task priorities, and de
     ├── index.html        # Unified SaaS workspace (Overview, Tasks, Team, Features, About Us)
     ├── styles.css        # Light/Dark theme design system, responsive sidebar, charts, and modals
     ├── app.js            # Workload, delay-risk, and AI recommendation engines + state persistence
+    ├── README.md         # GitHub documentation
     └── assets/
         ├── banner.jpg    # Project README banner
         └── logo.jpg      # Brand logo and favicon
@@ -45,10 +52,10 @@ TaskWise AI analyzes employee capacity, required skills, task priorities, and de
 
 ## Running Locally
 
-Open `taskwise-ai/index.html` directly in any modern browser, or serve it locally:
+Open `index.html` directly in any modern browser, or serve locally:
 
-    cd taskwise-ai
     python -m http.server 8080
 
 Then open `http://localhost:8080`.
+
 
