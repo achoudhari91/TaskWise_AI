@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="./assets/banner.jpg" alt="TaskWise AI — Plan, Organize, Achieve" width="720">
-</p>
-
 # TaskWise AI — Smart Task Management & Workforce Optimization
 
 TaskWise AI is an interactive workforce optimization and smart task management web application. Rather than acting as a passive checklist, it helps managers decide what should be done next and how work can be distributed more efficiently across a team.
@@ -56,9 +52,3 @@ Open `taskwise-ai/index.html` directly in any modern browser, or serve it locall
 
 Then open `http://localhost:8080`.
 
-## Deployment (Netlify)
-
-Static site with no build step:
-
-- **Publish directory:** `taskwise-ai`
-- **Build command:** (leave empty)
